@@ -1,0 +1,8 @@
+name: Dup
+on: pull_request
+permissions: {}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo pass

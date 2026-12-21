@@ -1,0 +1,9 @@
+name: Dup
+on: pull_request
+permissions: {}
+jobs:
+  gate:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo never

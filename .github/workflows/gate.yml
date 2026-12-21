@@ -1,0 +1,17 @@
+name: Gate
+# Toy: a required check named "gate" that fails, except on rerun for branches named *rerunpass*.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions: {}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HEAD_REF: ${{ github.head_ref }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          case "$HEAD_REF" in *slowfail*) sleep 75;; esac
+          case "$HEAD_REF" in *rerunpass*) if [ "$ATTEMPT" -ge 2 ]; then echo "pass on attempt $ATTEMPT"; exit 0; fi;; esac
+          echo "gate fails"; exit 1
